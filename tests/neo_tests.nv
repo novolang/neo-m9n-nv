@@ -666,6 +666,41 @@ fn test_a_navigation_frame_becomes_the_latest_fix_once() [io, hw, mutate]
     test.assert(is_none(neo.take_new_fix(var c)))
 
 @test
+fn test_the_core_answers_the_accuracy_and_the_velocity_of_the_latest_nav_pvt() [io, hw, mutate]
+    var c = neo.core_new()
+    // Before any UBX-NAV-PVT: nothing.
+    test.assert(neo.take_accuracy(c) == None)
+    test.assert(neo.take_velocity(c) == None)
+    feed_all(var c, pvt_frame())
+    match neo.take_accuracy(c)
+        Some(a) =>
+            test.assert_eq(a.h_acc_mm, 1500)
+            test.assert_eq(a.v_acc_mm, 2300)
+            test.assert_eq(a.pdop_x100, 150)
+            test.assert_eq(a.hdop_x100, 0)
+        None    => test.assert(false)
+    match neo.take_velocity(c)
+        Some(v) =>
+            test.assert_eq(v.north_mm_s, 1000)
+            test.assert_eq(v.east_mm_s, -500)
+            test.assert_eq(v.down_mm_s, 0)
+        None    => test.assert(false)
+    // A GGA adds its horizontal dilution of 0.9 to the accuracy.
+    feed_all(var c, gga())
+    match neo.take_accuracy(c)
+        Some(a) => test.assert_eq(a.hdop_x100, 90)
+        None    => test.assert(false)
+    // Neither is a take: the fix stays new.
+    test.assert(not is_none(neo.take_new_fix(var c)))
+    // A UBX-NAV-PVT with no solution holds no accuracy and no velocity.
+    var xs = pvt_payload()
+    xs[20] = 0
+    xs[21] = 0
+    feed_all(var c, frame_of(1, 7, xs))
+    test.assert(neo.take_accuracy(c) == None)
+    test.assert(neo.take_velocity(c) == None)
+
+@test
 fn test_nmea_is_the_fallback_until_a_navigation_frame_arrives() [io, hw, mutate]
     var c = neo.core_new()
     feed_all(var c, gga())

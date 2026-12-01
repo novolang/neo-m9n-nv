@@ -270,9 +270,7 @@ struct and its method is `@tier(app)`; a device program polls `gnss_fix_new`.
   parsed; the trait holds the field and the driver has nothing to fill it with.
 - `Gnss` and `GnssAsync` have no DDC form: the transport of the trait is a UART.
 - An `async fn` cannot take a `@value` struct (E2015) and is refused at the
-  embedded tier, so `NeoAsync` is a plain struct whose method is `@tier(app)`
-  (the `*Async` traits row of section 3.5 of
-  `planning/PERIPHERAL-DRIVER-CANDIDATES.md`).
+  embedded tier, so `NeoAsync` is a plain struct whose method is `@tier(app)`.
 
 ## What is not included
 

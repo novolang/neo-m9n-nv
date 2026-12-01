@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.2.1 — 2026-12-02
+
+- The README names no file outside the package.
+- `take_accuracy` and `take_velocity` are exercised by a test of their own
+  over a stream core: before a UBX-NAV-PVT, after one, with the GGA's
+  horizontal dilution, and after a UBX-NAV-PVT that held no position.
+- The lock takes devices-nv 0.4.1, the release the range `^0.4.0` admits.
+- No signature or answer changes.
+
 ## 0.2.0 — 2026-11-12
 
 The release depends on devices-nv 0.4.0 and embedded-hal-nv 0.4.0.
