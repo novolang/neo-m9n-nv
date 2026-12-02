@@ -520,7 +520,7 @@ pub fn pvt_to_fix(p: UbxPvt) -> GnssFix
 pub fn ack_target(var r: UbxReader) -> Int
     if r.cls != CLASS_ACK or r.len != 2 or r.id != ID_ACK_ACK and r.id != ID_ACK_NAK
         return -1
-    (r.payload[0] as Int << 8) | r.payload[1] as Int
+    bytes.read_u16_be(r.payload, 0)
 
 // The characters of "PROTVER=".
 const PROTVER_TEXT = [80, 82, 79, 84, 86, 69, 82, 61]

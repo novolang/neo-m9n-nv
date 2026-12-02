@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.2 — 2026-12-02
+
+### Changed
+
+- `ddc_available` and `ack_target` take their 16-bit words with `bytes.read_u16_be`, and `hex_of` is `ascii.hex_value`, 7 lines fewer.  No signature and no answer changed.  The package needs novo 0.26.7 or later, whose reader over a `Vec[u8; N]` links no larger than the shifts on a device, and whose `ascii` calls check at the embedded tier.
+- Image size of `examples/position_log.nv`, flash total, before and after: 17,460 and 17,428 bytes on nrf52840-dk, 18,284 and 18,252 bytes on nrf54lm20-dk, 18,484 and 18,436 bytes on nrf52840-dk+uart, 19,484 and 19,436 bytes on nrf54lm20-dk+uart, 16,728 and 16,696 bytes on nrf52-qemu.
+
 ## 0.2.1 — 2026-12-02
 
 - The README names no file outside the package.

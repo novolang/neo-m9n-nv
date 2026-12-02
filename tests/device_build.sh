@@ -25,7 +25,7 @@ cp "$PKG/examples/position_log.nv" "$WORK/src/main.nv"
 cat > "$WORK/novo.toml" <<EOF
 [package]
 name    = "neo-m9n-nv-device"
-version = "0.2.0"
+version = "0.2.2"
 main    = "src/main.nv"
 
 [dependencies]

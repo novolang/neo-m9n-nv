@@ -50,7 +50,7 @@ pub fn ddc_available<B: I2cBus>(bus: B, w: DeviceWiring) -> Int [hw]
     var b: DevBytes = Vec.new()
     if not dev_bus.wiring_read_into(bus, w, REG_COUNT, 2, var b)
         return -1
-    (b[0] as Int << 8) | b[1] as Int
+    bytes.read_u16_be(b, 0)
 
 // Reads what waits in the receiver's stream, at most `max` bytes and at most
 // 32 in one call, and feeds it to the stream `c`.  Answers the number of bytes
